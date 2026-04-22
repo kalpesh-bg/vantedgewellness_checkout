@@ -30,21 +30,22 @@
 }
 
 .apply-button {
-  height: 80%;
-  background-color: var(--clr-main);
+  height: auto;
+  background: var(--brand-gradient);
   color: #fff;
-  padding: 15px;
+  padding: 12px 24px;
   margin-bottom: 10px;
   border-radius: 5px;
-  font-size: 17px;
-  border: 2px solid var(--clr-main);
+  font-size: 16px;
+  border: none;
   cursor: pointer;
-  transition: var(--transition);
+  transition: all 0.3s ease;
+  box-shadow: var(--light-shadow);
 }
 .apply-button:hover {
-  background-color: #fff;
-  color: #111;
-  border: 2px solid #111;
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: var(--dark-shadow);
 }
 
 .form-row {
@@ -59,19 +60,21 @@
 
 .submit-button {
   width: 100%;
-  padding: 10px;
-  background-color: var(--clr-main);
-  color: var(--clr-black);
-  border: 2px solid var(--clr-main);
+  padding: 12px;
+  background: var(--brand-gradient);
+  color: #fff;
+  border: none;
   border-radius: 5px;
   font-size: 16px;
   cursor: pointer;
-  transition: var(--transition);
+  transition: all 0.3s ease;
+  box-shadow: var(--light-shadow);
 }
 
 .submit-button:hover {
-  background-color: transparent;
-  color: var(--clr-main);
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: var(--dark-shadow);
 }
 
 /* Right Section (Order Summary) */
@@ -124,19 +127,21 @@
 }
 
 .discount-code-button {
-  background-color: var(--clr-main);
-  color: var(--clr-black);
-  border: 2px solid var(--clr-main);
-  padding: 10px;
+  background: var(--brand-gradient);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
   border-radius: 5px;
   cursor: pointer;
-  transition: var(--transition);
+  transition: all 0.3s ease;
+  box-shadow: var(--light-shadow);
 }
 
 .apply-button:hover,
 .discount-code-button:hover {
-  background-color: transparent;
-  color: var(--clr-main);
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: var(--dark-shadow);
 }
 
 .order-summary2 {
@@ -594,7 +599,7 @@
 }
 
 .remove_coupen_btn {
-  background: #230359;
+  background: #003B5C;
   color: white;
   border: none;
   border-radius: 3px;
@@ -605,7 +610,7 @@
 }
 
 .remove_coupen_btn:hover {
-  background: #230359;
+  background: #003B5C;
 }
 
 @keyframes spin {

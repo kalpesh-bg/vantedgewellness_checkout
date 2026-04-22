@@ -17,7 +17,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0.4;
+  width: 20rem; /* w-80 equivalent */
+  border-right: 1px solid var(--clr-border);
+  height: 100%;
 }
 
 .navbar-brand .logo {
@@ -92,23 +94,24 @@
   justify-content: flex-end;
 }
 .signin-btn {
-  background-color: var(--clr-main);
-  color: var(--clr-black);
-  padding: 1rem 1.5rem;
+  background: var(--brand-gradient);
+  color: #fff;
+  padding: 1rem 2rem;
   border: none;
   border-radius: 2rem;
   cursor: pointer;
-  border: 3px solid var(--clr-main);
   font-weight: 700;
   font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 1px;
-  transition: var(--transition);
+  transition: all 0.3s ease;
+  box-shadow: var(--light-shadow);
 }
 
 .signin-btn:hover {
-  background-color: transparent;
-  color: var(--clr-main);
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: var(--dark-shadow);
 }
 
 .hamburger {

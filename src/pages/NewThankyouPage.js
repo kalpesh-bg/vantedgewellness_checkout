@@ -15,6 +15,7 @@ import {
 import images from "../constants/images";
 import { useLocation } from "react-router-dom";
 import { firePurchase } from "../utils/ga4Tracking";
+import Logo from "../components/Logo";
 
 function NewThankyouPage() {
   const [showContent, setShowContent] = useState(false);
@@ -40,12 +41,12 @@ function NewThankyouPage() {
   const coupon = location.state?.coupon || "";
   const discountAmount = location.state?.discountAmount || 0;
 
-  let memberPortalUrl = "https://member.formscripts.com/"; // Default URL
+  let memberPortalUrl = "https://member.nextvial.com/"; // Default URL
 
-  if (currentDomain === "checkout.formscripts.co") {
-    memberPortalUrl = "https://member.formscripts.com/";
-  } else if (currentDomain === "checkoutlive-formscripts.wlmd.live") {
-    memberPortalUrl = "http://mplive-formscripts.wlmd.live/login";
+  if (currentDomain === "checkout.nextvial.co") {
+    memberPortalUrl = "https://member.nextvial.com/";
+  } else if (currentDomain === "checkoutlive-nextvial.wlmd.live") {
+    memberPortalUrl = "https://panel.whitelabelmd.com/nextvial/login";
   }
 
   useEffect(() => {
@@ -145,7 +146,7 @@ function NewThankyouPage() {
       className="min-h-screen flex items-center justify-center p-2 sm:p-4"
       style={{
         background:
-          "linear-gradient(to bottom right, color-mix(in srgb, var(--clr-main) 10%, white), white, color-mix(in srgb, var(--clr-main) 14%, #f8fafc))",
+          "linear-gradient(135deg, #E5F1FF 0%, #F0F9FF 100%)",
       }}
     >
       <div
@@ -184,12 +185,8 @@ function NewThankyouPage() {
         <div className="relative z-10 p-4 sm:p-6 lg:p-8 border-b border-gray-100">
           {/* Logo */}
           <div className="flex justify-center mb-6 sm:mb-6">
-            <a href="https://formscripts.com/" className="group">
-              <img
-                src={images.logo}
-                alt="Logo"
-                className="h-10 mb-2 sm:h-12 lg:h-14 transform transition-all duration-500 group-hover:scale-105 group-hover:shadow-lg"
-              />
+            <a href="https://nextvial.com/" className="group">
+              <Logo className="h-10 mb-2 sm:h-12 lg:h-14 transform transition-all duration-500 group-hover:scale-105 group-hover:shadow-lg" showText={false} />
             </a>
           </div>
 
@@ -218,7 +215,7 @@ function NewThankyouPage() {
                 className="relative z-10 p-3 sm:p-4 rounded-full shadow-lg"
                 style={{
                   background:
-                    "linear-gradient(135deg, var(--clr-main), color-mix(in srgb, var(--clr-main) 72%, #1e4a6e))",
+                    "linear-gradient(135deg, #0072CE, #38B44A)",
                 }}
               >
                 <CheckCircle className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-white" />
@@ -247,8 +244,8 @@ function NewThankyouPage() {
               <div
                 className="px-2 sm:px-3 py-1 rounded-full flex items-center gap-1 sm:gap-2"
                 style={{
-                  background: "color-mix(in srgb, var(--clr-main) 16%, white)",
-                  color: "var(--clr-main)",
+                  background: "#E5F1FF",
+                  color: "#005BAB",
                 }}
               >
                 <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -312,12 +309,12 @@ function NewThankyouPage() {
                 <div
                   className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform"
                   style={{
-                    background: "color-mix(in srgb, var(--clr-main) 18%, white)",
+                    background: "#E5F1FF",
                   }}
                 >
                   <span
                     className="font-bold text-lg"
-                    style={{ color: "var(--clr-main)" }}
+                    style={{ color: "#005BAB" }}
                   >
                     1
                   </span>
@@ -334,12 +331,12 @@ function NewThankyouPage() {
                 <div
                   className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform"
                   style={{
-                    background: "color-mix(in srgb, var(--clr-main) 18%, white)",
+                    background: "#E5F1FF",
                   }}
                 >
                   <span
                     className="font-bold text-lg"
-                    style={{ color: "var(--clr-main)" }}
+                    style={{ color: "#005BAB" }}
                   >
                     2
                   </span>
@@ -356,12 +353,12 @@ function NewThankyouPage() {
                 <div
                   className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform"
                   style={{
-                    background: "color-mix(in srgb, var(--clr-main) 18%, white)",
+                    background: "#E5F1FF",
                   }}
                 >
                   <span
                     className="font-bold text-lg"
-                    style={{ color: "var(--clr-main)" }}
+                    style={{ color: "#005BAB" }}
                   >
                     3
                   </span>
@@ -377,10 +374,10 @@ function NewThankyouPage() {
             <div className="flex mt-5 flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
               <button
                 type="button"
-                className="group flex items-center justify-center gap-2 sm:gap-3 px-8 sm:px-10 py-4 sm:py-5 text-white rounded-xl sm:rounded-2xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl text-base sm:text-lg font-semibold shadow-lg w-full sm:w-auto hover:brightness-105"
+                className="group flex items-center justify-center gap-2 sm:gap-3 px-8 sm:px-10 py-4 sm:py-5 text-white rounded-xl sm:rounded-2xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl text-base sm:text-lg font-semibold shadow-lg w-full sm:w-auto hover:opacity-90"
                 style={{
                   background:
-                    "linear-gradient(135deg, var(--clr-main), color-mix(in srgb, var(--clr-main) 75%, #1a4d73))",
+                    "linear-gradient(135deg, #0072CE, #38B44A)",
                 }}
                 onClick={() => (window.location.href = memberPortalUrl)}
               >
@@ -396,19 +393,19 @@ function NewThankyouPage() {
             className="border border-gray-200 rounded-lg sm:rounded-xl p-4 sm:p-6 mb-6 sm:mb-8"
             style={{
               background:
-                "linear-gradient(to right, color-mix(in srgb, var(--clr-main) 6%, #f9fafb), #f1f5f9)",
+                "linear-gradient(to right, #F0F9FF, #FFFFFF)",
             }}
           >
             <div className="flex items-center justify-center gap-2 mb-3">
               <div
                 className="p-2 rounded-full"
                 style={{
-                  background: "color-mix(in srgb, var(--clr-main) 14%, white)",
+                  background: "#E5F1FF",
                 }}
               >
                 <Key
                   className="w-5 h-5 sm:w-6 sm:h-6"
-                  style={{ color: "var(--clr-main)" }}
+                  style={{ color: "#0072CE" }}
                 />
               </div>
               <h3 className="font-semibold text-gray-800 text-sm sm:text-base">
@@ -430,7 +427,7 @@ function NewThankyouPage() {
           {/* Features Section */}
           <div className="mb-6 sm:mb-8">
             <h3 className="text-lg sm:text-xl font-semibold text-gray-800 text-center mb-4 sm:mb-6">
-              Why Choose formscripts?
+              Why Choose nextvial?
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
               <div
@@ -445,12 +442,12 @@ function NewThankyouPage() {
                 <div
                   className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform"
                   style={{
-                    background: "color-mix(in srgb, var(--clr-main) 16%, white)",
+                    background: "#E5F1FF",
                   }}
                 >
                   <Shield
                     className="w-6 h-6"
-                    style={{ color: "var(--clr-main)" }}
+                    style={{ color: "#0072CE" }}
                   />
                 </div>
                 <h4 className="font-semibold text-gray-800 mb-2">
@@ -473,12 +470,12 @@ function NewThankyouPage() {
                 <div
                   className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform"
                   style={{
-                    background: "color-mix(in srgb, var(--clr-main) 12%, white)",
+                    background: "#E5F1FF",
                   }}
                 >
                   <Truck
                     className="w-6 h-6"
-                    style={{ color: "var(--clr-main)" }}
+                    style={{ color: "#0072CE" }}
                   />
                 </div>
                 <h4 className="font-semibold text-gray-800 mb-2">
@@ -501,12 +498,12 @@ function NewThankyouPage() {
                 <div
                   className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform"
                   style={{
-                    background: "color-mix(in srgb, var(--clr-main) 10%, white)",
+                    background: "#E5F1FF",
                   }}
                 >
                   <Star
                     className="w-6 h-6"
-                    style={{ color: "var(--clr-main)" }}
+                    style={{ color: "#0072CE" }}
                   />
                 </div>
                 <h4 className="font-semibold text-gray-800 mb-2">
@@ -551,13 +548,13 @@ function NewThankyouPage() {
             className="border border-gray-200 rounded-lg sm:rounded-xl p-4 sm:p-6 text-center"
             style={{
               background:
-                "linear-gradient(to right, color-mix(in srgb, var(--clr-main) 5%, #f9fafb), #f1f5f9)",
+                "linear-gradient(to right, #F0F9FF, #F8FAFC)",
             }}
           >
             <div className="flex items-center justify-center gap-2 mb-3">
               <HeartHandshake
                 className="w-5 h-5 sm:w-6 sm:h-6"
-                style={{ color: "var(--clr-main)" }}
+                style={{ color: "#0072CE" }}
               />
               <h3 className="font-semibold text-gray-800 text-sm sm:text-base">
                 Need Help?
@@ -568,12 +565,12 @@ function NewThankyouPage() {
               concerns.
             </p>
             <a
-              href="mailto:support@formscripts.com"
-              className="inline-flex items-center gap-2 font-medium transition-all duration-200 text-sm sm:text-base hover:brightness-90"
-              style={{ color: "var(--clr-main)" }}
+              href="mailto:support@nextvial.com"
+              className="inline-flex items-center gap-2 font-semibold transition-all duration-200 text-sm sm:text-base hover:opacity-80"
+              style={{ color: "#0072CE" }}
             >
               <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
-              support@formscripts.com
+              support@nextvial.com
             </a>
           </div>
         </div>

@@ -1,5 +1,5 @@
 const BaseUrl =
-"https://panel.whitelabelmd.com/formscripts/api/";
+"https://panel.whitelabelmd.com/nextvial/api/";
 // const BaseUrl=
 // "https://lightgoldenrodyellow-okapi-586794.hostingersite.com/formscripts/api/";
 
