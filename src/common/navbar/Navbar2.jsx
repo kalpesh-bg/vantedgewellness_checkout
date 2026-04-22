@@ -35,7 +35,7 @@ const Navbar2 = ({ color, logo }) => {
       <div
         className="navbar-brand"
       >
-        <img src={logo} alt="formscripts" className="logo" />
+        <img src={logo} alt="nextvial" className="logo" />
       </div>
     </nav>
   );

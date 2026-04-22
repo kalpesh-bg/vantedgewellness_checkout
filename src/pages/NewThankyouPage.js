@@ -56,13 +56,13 @@ function NewThankyouPage() {
     if (!purchaseEventFired && orderId && productTotal) {
       try {
         // Use products from state if available, otherwise create basic structure
-        const purchaseProducts = products.length > 0 
-          ? products 
+        const purchaseProducts = products.length > 0
+          ? products
           : (productId ? [{
-              product_id: productId,
-              product_name: '',
-              product_price: productTotal,
-            }] : []);
+            product_id: productId,
+            product_name: '',
+            product_price: productTotal,
+          }] : []);
 
         // Fire purchase event
         firePurchase({
@@ -113,21 +113,21 @@ function NewThankyouPage() {
 
       // Check if script already exists
       let script1 = document.getElementById("pap_x2s6df8d");
-      
+
       // if (!script1) {
       //   script1 = document.createElement("script");
       //   script1.type = "text/javascript";
       //   script1.id = "pap_x2s6df8d";
-      //   script1.src = "https://formscripts.postaffiliatepro.com/scripts/xo7fhduj";
-        
+      //   script1.src = "https://nextvial.postaffiliatepro.com/scripts/xo7fhduj";
+
       //   script1.onload = () => {
       //     executeTracking();
       //   };
-        
+
       //   script1.onerror = () => {
       //     console.error("Failed to load PostAffiliatePro script");
       //   };
-        
+
       //   document.head.appendChild(script1);
       // } else {
       //   // Script already loaded, execute tracking immediately
@@ -150,9 +150,8 @@ function NewThankyouPage() {
       }}
     >
       <div
-        className={`w-full max-w-4xl bg-white rounded-xl sm:rounded-2xl shadow-2xl relative transform transition-all duration-700 mx-2 sm:mx-4 ${
-          showContent ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-        }`}
+        className={`w-full max-w-4xl bg-white rounded-xl sm:rounded-2xl shadow-2xl relative transform transition-all duration-700 mx-2 sm:mx-4 ${showContent ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+          }`}
       >
         {/* Decorative Background Elements */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden rounded-xl sm:rounded-2xl pointer-events-none">
@@ -193,9 +192,8 @@ function NewThankyouPage() {
           {/* Success Icon with Enhanced Animation */}
           <div className="flex justify-center mb-4 sm:mb-6">
             <div
-              className={`relative transition-all duration-700 ${
-                showContent ? "scale-100" : "scale-0"
-              }`}
+              className={`relative transition-all duration-700 ${showContent ? "scale-100" : "scale-0"
+                }`}
             >
               <div
                 className="absolute -inset-4 sm:-inset-6 rounded-full animate-pulse"
@@ -289,7 +287,7 @@ function NewThankyouPage() {
                 </div>
                 
                 <a
-                  href="mailto:contact@formscripts.com"
+                  href="mailto:contact@nextvial.com"
                   className="group flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white border-2 border-gray-300 text-gray-700 rounded-xl hover:border-blue-400 hover:text-blue-600 transition-all duration-300 text-sm sm:text-base font-medium"
                 >
                   <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -533,7 +531,7 @@ function NewThankyouPage() {
                 </button>
                 
                 <a
-                  href="mailto:contact@formscripts.com"
+                  href="mailto:contact@nextvial.com"
                   className="group flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white border-2 border-gray-300 text-gray-700 rounded-xl hover:border-blue-400 hover:text-blue-600 transition-all duration-300 text-sm sm:text-base font-medium w-full sm:w-auto"
                 >
                   <Mail className="w-4 h-4 sm:w-5 sm:h-5" />

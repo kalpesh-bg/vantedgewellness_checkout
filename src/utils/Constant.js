@@ -1,7 +1,7 @@
 const BaseUrl =
-"https://panel.whitelabelmd.com/nextvial/api/";
+    "https://panel.whitelabelmd.com/nextvial/api/";
 // const BaseUrl=
-// "https://lightgoldenrodyellow-okapi-586794.hostingersite.com/formscripts/api/";
+// "https://lightgoldenrodyellow-okapi-586794.hostingersite.com/nextvial/api/";
 
 export const products_url = BaseUrl + "get_products";
 export const cheke_state = BaseUrl + "cheke_state";

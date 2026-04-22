@@ -129,7 +129,7 @@ const Checkout2 = () => {
   const [discountCode, setDiscountCode] = useState("");
   const [appliedDiscount, setAppliedDiscount] = useState(null);
   const [error, setError] = useState("");
-  
+
   // URL hash fragment (for affiliate tracking)
   const [urlHashFragment, setUrlHashFragment] = useState("");
 
@@ -194,7 +194,7 @@ const Checkout2 = () => {
     setIsChecked(!isChecked);
   };
 
-    // sms consent
+  // sms consent
   const [smsTransactional, setSmsTransactional] = useState(false);
   const [smsMarketing, setSmsMarketing] = useState(false);
 
@@ -351,7 +351,7 @@ const Checkout2 = () => {
     const urlParams = new URLSearchParams(window.location.search);
     const idValue = urlParams.get("id");
     const emailValue = urlParams.get("email");
-    
+
     // Extract hash fragment (e.g., #a_aid=wlmd_gokul) and store exactly as-is
     const hash = window.location.hash;
     if (hash) {
@@ -667,7 +667,7 @@ const Checkout2 = () => {
     // const script1 = document.createElement("script");
     // script1.type = "text/javascript";
     // script1.id = "pap_x2s6df8d";
-    // script1.src = "https://formscripts.postaffiliatepro.com/scripts/5ogv666ehj";
+    // script1.src = "https://nextvial.postaffiliatepro.com/scripts/5ogv666ehj";
     // document.head.appendChild(script1);
 
     // script1.onload = () => {
@@ -1133,13 +1133,12 @@ const Checkout2 = () => {
     ) {
       notifyError("Please enter Postal Code.");
       return;
-    }  else if (
-        !sameAsShipping &&
-        phoneNumber2 &&
-        phoneNumber2.trim() !== "" &&
-        phoneNumber2.length < 10
-      )
-    {
+    } else if (
+      !sameAsShipping &&
+      phoneNumber2 &&
+      phoneNumber2.trim() !== "" &&
+      phoneNumber2.length < 10
+    ) {
       notifyError("Please enter valid Phone Number.");
       return;
     } else {
@@ -1195,10 +1194,10 @@ const Checkout2 = () => {
       getcardid === 1
         ? "visa"
         : getcardid === 2
-        ? "mastercard"
-        : getcardid === 3
-        ? "discover"
-        : "american express"
+          ? "mastercard"
+          : getcardid === 3
+            ? "discover"
+            : "american express"
     );
     formData.append("card_no", cardNumber);
     formData.append("ex_month", exMonth);
@@ -1210,7 +1209,7 @@ const Checkout2 = () => {
     formData.append("promo_codes", appliedDiscount);
     formData.append("campaign_id", getcampaignID);
 
-        // sms consent
+    // sms consent
     formData.append("sms_transactional", smsTransactional ? 1 : 0);
     formData.append("sms_marketing", smsMarketing ? 1 : 0);
 
@@ -1251,21 +1250,21 @@ const Checkout2 = () => {
       console.log("Response Data:", Response.data);
 
       setIsLoading(false);
-      
+
       // Handle both single and multiple order responses
       let orderIds = [];
       let isMultipleOrders = Array.isArray(Response.data);
-      
+
       console.log("Response type:", isMultipleOrders ? "Array" : "Object");
       console.log("Response data:", Response.data);
-      
+
       if (isMultipleOrders) {
         // Array response (could be single or multiple orders)
         console.log("Processing array response with", Response.data.length, "items");
         if (Response.data.every(order => order.status === 1)) {
           orderIds = Response.data.map(order => order.order_id);
           console.log("Orders created successfully:", Response.data);
-          
+
           // Execute success tracking and navigation
           // google tag pixel //
           // window.gtag &&
@@ -1288,7 +1287,7 @@ const Checkout2 = () => {
           //     currency: "USD",
           //     transaction_id: orderIds[0], // Use first order ID for tracking
           //   });
-          
+
           setorder_id(orderIds[0]); // Set first order ID for backward compatibility
 
           // Always use original a_aid from URL hash if exists, regardless of coupon code
@@ -1314,15 +1313,15 @@ const Checkout2 = () => {
                 getproductPrice != null && !isNaN(getproductPrice)
                   ? discount_percent && discount_percent !== "0.00"
                     ? (
-                        parseFloat(getproductPrice) -
-                        (parseFloat(getproductPrice) *
-                          (parseFloat(discount_percent) || 0)) /
-                          100
-                      ).toFixed(2)
+                      parseFloat(getproductPrice) -
+                      (parseFloat(getproductPrice) *
+                        (parseFloat(discount_percent) || 0)) /
+                      100
+                    ).toFixed(2)
                     : (
-                        parseFloat(getproductPrice) -
-                        (parseFloat(discount_amount) || 0)
-                      ).toFixed(2)
+                      parseFloat(getproductPrice) -
+                      (parseFloat(discount_amount) || 0)
+                    ).toFixed(2)
                   : "",
               productId: getproducts[0]?.product_id || "",
               products: getproducts, // Pass full products array for purchase event
@@ -1345,15 +1344,15 @@ const Checkout2 = () => {
                 getproductPrice != null && !isNaN(getproductPrice)
                   ? discount_percent && discount_percent !== "0.00"
                     ? (
-                        parseFloat(getproductPrice) -
-                        (parseFloat(getproductPrice) *
-                          (parseFloat(discount_percent) || 0)) /
-                          100
-                      ).toFixed(2)
+                      parseFloat(getproductPrice) -
+                      (parseFloat(getproductPrice) *
+                        (parseFloat(discount_percent) || 0)) /
+                      100
+                    ).toFixed(2)
                     : (
-                        parseFloat(getproductPrice) -
-                        (parseFloat(discount_amount) || 0)
-                      ).toFixed(2)
+                      parseFloat(getproductPrice) -
+                      (parseFloat(discount_amount) || 0)
+                    ).toFixed(2)
                   : "",
               currency: "USD",
             });
@@ -1368,7 +1367,7 @@ const Checkout2 = () => {
         // Single order response
         orderIds = [Response.data.order_id];
         console.log("Order created successfully:", Response.data);
-        
+
         // Execute success tracking and navigation
         // google tag pixel //
         // window.gtag &&
@@ -1391,7 +1390,7 @@ const Checkout2 = () => {
         //     currency: "USD",
         //     transaction_id: orderIds[0], // Use first order ID for tracking
         //   });
-        
+
         setorder_id(orderIds[0]); // Set first order ID for backward compatibility
 
         // Always use original a_aid from URL hash if exists, regardless of coupon code
@@ -1417,15 +1416,15 @@ const Checkout2 = () => {
               getproductPrice != null && !isNaN(getproductPrice)
                 ? discount_percent && discount_percent !== "0.00"
                   ? (
-                      parseFloat(getproductPrice) -
-                      (parseFloat(getproductPrice) *
-                        (parseFloat(discount_percent) || 0)) /
-                        100
-                    ).toFixed(2)
+                    parseFloat(getproductPrice) -
+                    (parseFloat(getproductPrice) *
+                      (parseFloat(discount_percent) || 0)) /
+                    100
+                  ).toFixed(2)
                   : (
-                      parseFloat(getproductPrice) -
-                      (parseFloat(discount_amount) || 0)
-                    ).toFixed(2)
+                    parseFloat(getproductPrice) -
+                    (parseFloat(discount_amount) || 0)
+                  ).toFixed(2)
                 : "",
             productId: getproducts[0]?.product_id || "",
             products: getproducts, // Pass full products array for purchase event
@@ -1449,15 +1448,15 @@ const Checkout2 = () => {
               getproductPrice != null && !isNaN(getproductPrice)
                 ? discount_percent && discount_percent !== "0.00"
                   ? (
-                      parseFloat(getproductPrice) -
-                      (parseFloat(getproductPrice) *
-                        (parseFloat(discount_percent) || 0)) /
-                        100
-                    ).toFixed(2)
+                    parseFloat(getproductPrice) -
+                    (parseFloat(getproductPrice) *
+                      (parseFloat(discount_percent) || 0)) /
+                    100
+                  ).toFixed(2)
                   : (
-                      parseFloat(getproductPrice) -
-                      (parseFloat(discount_amount) || 0)
-                    ).toFixed(2)
+                    parseFloat(getproductPrice) -
+                    (parseFloat(discount_amount) || 0)
+                  ).toFixed(2)
                 : "",
             currency: "USD",
           });
@@ -1599,19 +1598,19 @@ const Checkout2 = () => {
   // memberportel redire url
   const currentDomain = window.location.hostname;
 
-  let memberPortalUrl = "https://member.formscripts.com/"; // Default URL
+  let memberPortalUrl = "https://member.nextvial.com/"; // Default URL
 
-  if (currentDomain === "checkout.formscripts.com") {
-    memberPortalUrl = "https://member.formscripts.com/";
-  } else if (currentDomain === "checkoutdev-formscripts.wlmd.dev") {
-    memberPortalUrl = "https://mpdev-formscripts.wlmd.dev/";
+  if (currentDomain === "checkout.nextvial.com") {
+    memberPortalUrl = "https://member.nextvial.com/";
+  } else if (currentDomain === "checkoutdev-nextvial.wlmd.dev") {
+    memberPortalUrl = "https://mpdev-nextvial.wlmd.dev/";
   }
 
   console.log("currentDomain", currentDomain);
   console.log("memberPortalUrl", memberPortalUrl);
 
   // const targetUrl = getdata.is_intake === "0"
-  //   ? `https://formscripts.co/weight-loss-order-first/?order_id=${getorder_id}&unique_id=${uniqueId}&op=intake`
+  //   ? `https://nextvial.co/weight-loss-order-first/?order_id=${getorder_id}&unique_id=${uniqueId}&op=intake`
   //   : memberPortalUrl;
   const targetUrl = memberPortalUrl;
 
@@ -1635,7 +1634,7 @@ const Checkout2 = () => {
         if (response.data.status === 1) {
           const updatedPrice = response.data?.m_price;
           setProductPrice(updatedPrice);
-          
+
           // Update getdata with the new price for checkout details footer
           if (getdata && Object.keys(getdata).length > 0) {
             setdata({
@@ -1643,7 +1642,7 @@ const Checkout2 = () => {
               product_price: updatedPrice
             });
           }
-          
+
           // Also update the products array if needed
           if (getproducts.length > 0) {
             const updatedProducts = getproducts.map((product, index) => {
@@ -1941,12 +1940,12 @@ const Checkout2 = () => {
                       Text me when my medication ships
                     </strong>{" "}
                     and for exclusive health and weight loss content. I agree to
-                    receive marketing text messages from formscripts at the number
+                    receive marketing text messages from nextvial at the number
                     provided above. Consent is not a condition of purchase.
                     Message frequency varies. Message & data rates may apply.
                     Reply STOP to unsubscribe, HELP for help. View our{" "}
                     <a
-                      href="https://formscripts.com/pages/privacy-policy"
+                      href="https://nextvial.com/pages/privacy-policy"
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{ color: "var(--clr-main)", textDecoration: "underline" }}
@@ -1955,7 +1954,7 @@ const Checkout2 = () => {
                     </a>{" "}
                     and{" "}
                     <a
-                      href="https://formscripts.com/pages/terms-of-use"
+                      href="https://nextvial.com/pages/terms-of-use"
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{ color: "var(--clr-main)", textDecoration: "underline" }}
@@ -1988,7 +1987,7 @@ const Checkout2 = () => {
                       }}
                     />
                     <label htmlFor="smsTransactional" className="checkbox-label" style={{ fontSize: "14px", lineHeight: "1.5", fontWeight: "300" }}>
-                      I consent to receive non-marketing text messages from formscripts regarding order updates, shipping notifications, and doctor communication. Message frequency varies. Message & data rates may apply. Reply HELP for assistance, reply STOP to opt out.
+                      I consent to receive non-marketing text messages from nextvial regarding order updates, shipping notifications, and doctor communication. Message frequency varies. Message & data rates may apply. Reply HELP for assistance, reply STOP to opt out.
                     </label>
                   </div>
 
@@ -2012,7 +2011,7 @@ const Checkout2 = () => {
                       }}
                     />
                     <label htmlFor="smsMarketing" className="checkbox-label" style={{ fontSize: "14px", lineHeight: "1.5", fontWeight: "300" }}>
-                      I consent to receive marketing text messages from formscripts regarding promotions and special offers. Message frequency varies. Message & data rates may apply. Reply HELP for assistance, reply STOP to opt out.
+                      I consent to receive marketing text messages from nextvial regarding promotions and special offers. Message frequency varies. Message & data rates may apply. Reply HELP for assistance, reply STOP to opt out.
                     </label>
                   </div>
 
@@ -2185,7 +2184,7 @@ const Checkout2 = () => {
                 </button>
                 <p style={{ textAlign: "center", marginTop: "12px", fontSize: "14px" }}>
                   <a
-                    href="https://www.formscripts.com/privacy/"
+                    href="https://www.nextvial.com/privacy/"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "var(--clr-main)", textDecoration: "underline" }}
@@ -2194,7 +2193,7 @@ const Checkout2 = () => {
                   </a>
                   {" | "}
                   <a
-                    href="https://www.formscripts.com/terms/"
+                    href="https://www.nextvial.com/terms/"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "var(--clr-main)", textDecoration: "underline" }}
@@ -2632,15 +2631,15 @@ const Checkout2 = () => {
             </div>
             <div
               className="product-info-right mb-2 mb:mt-0"
-              // style={{ marginTop: "0px", marginBottom: "10px" }}
+            // style={{ marginTop: "0px", marginBottom: "10px" }}
             >
               {/* product image and name price display */}
               {getproducts.length === 1 ? (
                 // Single product display
                 <>
                   <div className="product-image py-2">
-                    
-                      <img src={images.bottel_img} alt="product-img" />
+
+                    <img src={images.bottel_img} alt="product-img" />
                   </div>
                   <div
                     style={{
@@ -2648,7 +2647,7 @@ const Checkout2 = () => {
                       justifyContent: "space-between",
                       width: "80%",
                       alignItems: "center",
-                      gap:"15px"
+                      gap: "15px"
                     }}
                   >
                     <div className="product-details">
@@ -2690,7 +2689,7 @@ const Checkout2 = () => {
                         <img
                           src={
                             product?.product_img &&
-                                product.product_img.length > 0
+                              product.product_img.length > 0
                               ? product.product_img[0]?.img_video
                               : images.bottel_img
                           }
@@ -2887,32 +2886,32 @@ const Checkout2 = () => {
                       console.log("API price:", product.product_price);
                       console.log("Displayed price:", getproductPrice);
 
-                      return(
-                      <div key={product.product_id || index} className="item">
-                        <div className="os-img">
-                          <img
-                          src={
-                            product?.product_img &&
-                                product.product_img.length > 0
-                              ? product.product_img[0]?.img_video
-                              : images.bottel_img
-                          }
-                          className="order_summary_img "
-                          alt="your medication"
-                        />
-                        </div>
-                        
-                        <div className="div_card gap-4">
-                          <p>{product?.product_name}</p>
-                          <div className="product-price pro-price">
-                            {/* Optional: Show original price if different */}
-                            {/* {parseFloat(product.product_price) !== parseFloat(getproductPrice) && (
+                      return (
+                        <div key={product.product_id || index} className="item">
+                          <div className="os-img">
+                            <img
+                              src={
+                                product?.product_img &&
+                                  product.product_img.length > 0
+                                  ? product.product_img[0]?.img_video
+                                  : images.bottel_img
+                              }
+                              className="order_summary_img "
+                              alt="your medication"
+                            />
+                          </div>
+
+                          <div className="div_card gap-4">
+                            <p>{product?.product_name}</p>
+                            <div className="product-price pro-price">
+                              {/* Optional: Show original price if different */}
+                              {/* {parseFloat(product.product_price) !== parseFloat(getproductPrice) && (
                             <span className="original-price" style={{ marginRight: "10px" }}>
                               ${parseFloat(product.product_price).toFixed(2)}
                             </span>
                           )} */}
-                            <span className="discounted-price">
-                              {/* {product.product_price != null &&
+                              <span className="discounted-price">
+                                {/* {product.product_price != null &&
                               !isNaN(product.product_price)
                                 ? discount_percent &&
                                   discount_percent !== "0.00"
@@ -2929,19 +2928,19 @@ const Checkout2 = () => {
                                       (parseFloat(discount_amount) || 0)
                                     ).toFixed(2)
                                 : "$" + product.product_price} */}
-                                 ${Number(getproductPrice).toFixed(2)}
-                            </span>
-                            {showMonthlyCostLine && monthlyCost != null && (
-                            <span>
-                        {/* Monthly Cost Line - only for product IDs 92, 93, 94, 95, 96 */}
-                                <p className="monthly-cost" style={{  color: "green" }}>
-                                  ${monthlyCost}/mo
-                                </p>
-                            </span>
-                            )}
+                                ${Number(getproductPrice).toFixed(2)}
+                              </span>
+                              {showMonthlyCostLine && monthlyCost != null && (
+                                <span>
+                                  {/* Monthly Cost Line - only for product IDs 92, 93, 94, 95, 96 */}
+                                  <p className="monthly-cost" style={{ color: "green" }}>
+                                    ${monthlyCost}/mo
+                                  </p>
+                                </span>
+                              )}
+                            </div>
                           </div>
                         </div>
-                      </div>
                       )
                     }
                   )}
@@ -2955,7 +2954,7 @@ const Checkout2 = () => {
                     alignItems: "center",
                     justifyContent: "center",
                     width: "70px",
-                    
+
                     border: "1px solid var(--clr-border)",
                     borderRadius: "5px",
                   }}
@@ -2985,7 +2984,7 @@ const Checkout2 = () => {
                     alignItems: "center",
                     justifyContent: "center",
                     width: "70px",
-                    
+
                     border: "1px solid var(--clr-border)",
                     borderRadius: "5px",
                   }}
@@ -3045,17 +3044,17 @@ const Checkout2 = () => {
                       {getproductPrice != null && !isNaN(getproductPrice)
                         ? discount_percent && discount_percent !== "0.00"
                           ? "$" +
-                            (
-                              parseFloat(getproductPrice) -
-                              (parseFloat(getproductPrice) *
-                                (parseFloat(discount_percent) || 0)) /
-                                100
-                            ).toFixed(2)
+                          (
+                            parseFloat(getproductPrice) -
+                            (parseFloat(getproductPrice) *
+                              (parseFloat(discount_percent) || 0)) /
+                            100
+                          ).toFixed(2)
                           : "$" +
-                            (
-                              parseFloat(getproductPrice) -
-                              (parseFloat(discount_amount) || 0)
-                            ).toFixed(2)
+                          (
+                            parseFloat(getproductPrice) -
+                            (parseFloat(discount_amount) || 0)
+                          ).toFixed(2)
                         : ""}
                     </span>
                     <div className="expand-button">
@@ -3071,7 +3070,7 @@ const Checkout2 = () => {
                     {/* Add your expanded content here */}
                     <div
                       style={{
-                        
+
                         marginBottom: "20px",
                       }}
                     />
@@ -3119,17 +3118,17 @@ const Checkout2 = () => {
                           {getproductPrice != null && !isNaN(getproductPrice)
                             ? discount_percent && discount_percent !== "0.00"
                               ? "$" +
-                                (
-                                  parseFloat(getproductPrice) -
-                                  (parseFloat(getproductPrice) *
-                                    (parseFloat(discount_percent) || 0)) /
-                                    100
-                                ).toFixed(2)
+                              (
+                                parseFloat(getproductPrice) -
+                                (parseFloat(getproductPrice) *
+                                  (parseFloat(discount_percent) || 0)) /
+                                100
+                              ).toFixed(2)
                               : "$" +
-                                (
-                                  parseFloat(getproductPrice) -
-                                  (parseFloat(discount_amount) || 0)
-                                ).toFixed(2)
+                              (
+                                parseFloat(getproductPrice) -
+                                (parseFloat(discount_amount) || 0)
+                              ).toFixed(2)
                             : ""}
                         </span>
                       </div>
@@ -3214,17 +3213,17 @@ const Checkout2 = () => {
                           {getproductPrice != null && !isNaN(getproductPrice)
                             ? discount_percent && discount_percent !== "0.00"
                               ? "$" +
-                                (
-                                  parseFloat(getproductPrice) -
-                                  (parseFloat(getproductPrice) *
-                                    (parseFloat(discount_percent) || 0)) /
-                                    100
-                                ).toFixed(2)
+                              (
+                                parseFloat(getproductPrice) -
+                                (parseFloat(getproductPrice) *
+                                  (parseFloat(discount_percent) || 0)) /
+                                100
+                              ).toFixed(2)
                               : "$" +
-                                (
-                                  parseFloat(getproductPrice) -
-                                  (parseFloat(discount_amount) || 0)
-                                ).toFixed(2)
+                              (
+                                parseFloat(getproductPrice) -
+                                (parseFloat(discount_amount) || 0)
+                              ).toFixed(2)
                             : ""}
                         </span>
                       </div>
@@ -3259,7 +3258,7 @@ const Checkout2 = () => {
                             const monthlyStr = monthlyCost != null ? `$${Number(monthlyCost).toFixed(2)}` : "";
                             return (
                               <>
-                                By clicking the "Checkout Now" button above, your card will be billed {totalStr} today to reserve your {months}-month supply of your medication ({monthlyStr}/month). After you complete the order by clicking the secure "Checkout Now" button above, your information will be securely saved. You will then be asked to complete a short medical history intake and verify your identity. An formscripts medical professional will review your information, and, if appropriate, prescribe your medication. If you are not eligible for your medication for ANY reason, you will receive a full refund of your purchase price. You have selected the {months}-month package, which includes a {months}-month supply. Your package includes your medication and detailed instructions on how to properly administer the medication. Your total cost is {totalStr} ({monthlyStr}/month). It includes your medication, unlimited doctor support, and prescription covered. If at any time you decide not to continue, simply contact us <a href="mailto:rxsupport@formscripts.com"> rxsupport@formscripts.com</a>. You will not be billed further. While you are a member, you will have access to chat with your doctor or customer support for any needed assistance.
+                                By clicking the "Checkout Now" button above, your card will be billed {totalStr} today to reserve your {months}-month supply of your medication ({monthlyStr}/month). After you complete the order by clicking the secure "Checkout Now" button above, your information will be securely saved. You will then be asked to complete a short medical history intake and verify your identity. An nextvial medical professional will review your information, and, if appropriate, prescribe your medication. If you are not eligible for your medication for ANY reason, you will receive a full refund of your purchase price. You have selected the {months}-month package, which includes a {months}-month supply. Your package includes your medication and detailed instructions on how to properly administer the medication. Your total cost is {totalStr} ({monthlyStr}/month). It includes your medication, unlimited doctor support, and prescription covered. If at any time you decide not to continue, simply contact us <a href="mailto:rxsupport@nextvial.com"> rxsupport@nextvial.com</a>. You will not be billed further. While you are a member, you will have access to chat with your doctor or customer support for any needed assistance.
                               </>
                             );
                           }
@@ -3267,12 +3266,12 @@ const Checkout2 = () => {
                           const discountedPrice =
                             discount_percent !== "0.00"
                               ? "$" +
-                                (
-                                  parseFloat(getproductPrice) -
-                                  (parseFloat(getproductPrice) * discount_percent) / 100
-                                ).toFixed(2)
+                              (
+                                parseFloat(getproductPrice) -
+                                (parseFloat(getproductPrice) * discount_percent) / 100
+                              ).toFixed(2)
                               : "$" +
-                                (parseFloat(getproductPrice) - (parseFloat(discount_amount) || 0)).toFixed(2);
+                              (parseFloat(getproductPrice) - (parseFloat(discount_amount) || 0)).toFixed(2);
 
                           // NAD+ Injection (id 38): recurring price is $200.00/mo regardless of initial discounted price
                           const recurringPriceDisplay =
@@ -3282,7 +3281,7 @@ const Checkout2 = () => {
 
                           return (
                             <>
-                              By clicking the "Checkout Now" button above, your card will be billed the discounted price of {discountedPrice} today to reserve your 1 month supply of your medication. After you complete the order by clicking the secure "Checkout Now" button above, your information will be securely saved. You will then be asked to complete a short medical history intake and verify your identity. An formscripts medical professional will review your information, and, if appropriate, prescribe your medication. If you are not eligible for your medication for ANY reason, you will receive a full refund of your purchase price. You have selected the monthly package, which includes a 1 month starter kit. The starter kit includes your medication and detailed instructions on how to properly administer the medication. Each month, you will need to update your prescribing doctor on your progress and they will have the ability to adjust your dosage as needed. Your new billing will continue at {recurringPriceDisplay} per month after the first 28 days. It will include your medication, unlimited doctor support, and prescription covered. If at any time you decide not to continue, simply contact us rxsupport@formscripts.com. You will not be billed further. While you are a member, you will have access to chat with your doctor or customer support for any needed assistance.
+                              By clicking the "Checkout Now" button above, your card will be billed the discounted price of {discountedPrice} today to reserve your 1 month supply of your medication. After you complete the order by clicking the secure "Checkout Now" button above, your information will be securely saved. You will then be asked to complete a short medical history intake and verify your identity. An nextvial medical professional will review your information, and, if appropriate, prescribe your medication. If you are not eligible for your medication for ANY reason, you will receive a full refund of your purchase price. You have selected the monthly package, which includes a 1 month starter kit. The starter kit includes your medication and detailed instructions on how to properly administer the medication. Each month, you will need to update your prescribing doctor on your progress and they will have the ability to adjust your dosage as needed. Your new billing will continue at {recurringPriceDisplay} per month after the first 28 days. It will include your medication, unlimited doctor support, and prescription covered. If at any time you decide not to continue, simply contact us rxsupport@nextvial.com. You will not be billed further. While you are a member, you will have access to chat with your doctor or customer support for any needed assistance.
                             </>
                           );
                         })()}
