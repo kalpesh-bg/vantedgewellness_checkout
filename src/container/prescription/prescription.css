@@ -237,3 +237,8 @@ h1 {
     min-height: 66px;
 }
 }
+
+/* Force SVG strokes to use brand navy color */
+.prescription-container svg [stroke] {
+  stroke: var(--clr-black) !important;
+}

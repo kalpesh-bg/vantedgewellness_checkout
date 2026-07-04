@@ -17,7 +17,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 20rem; /* w-80 equivalent */
+  width: var(--sidebar-width-expanded); /* w-80 equivalent */
   border-right: 1px solid var(--clr-border);
   height: 100%;
 }

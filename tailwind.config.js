@@ -5,31 +5,30 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          50: "#E5F1FF",
-          100: "#CCE4FF",
-          200: "#99C9FF",
-          300: "#66ADFF",
-          400: "#3392FF",
-          500: "#0072CE",
-          600: "#005BAB",
-          700: "#004581",
-          800: "#002E56",
-          900: "#00172B",
-          DEFAULT: "#0072CE",
+          50: "#E8EEED",
+          100: "#D1DDDB",
+          200: "#A3BBB8",
+          300: "#759994",
+          400: "#477771",
+          500: "#1A554F",
+          600: "#13423D",
+          700: "#0F332F",
+          800: "#0B2523",
+          900: "#091816",
+          DEFAULT: "#091816",
         },
         secondary: {
-          DEFAULT: "#003B5C",
+          DEFAULT: "#0F332F",
         },
         accent: {
-          DEFAULT: "#38B44A",
+          DEFAULT: "#091816",
         },
-        navy: "#003B5C",
+        navy: "#091816",
       },
       backgroundImage: {
-        "brand-gradient": "linear-gradient(135deg, #0072CE 0%, #38B44A 100%)",
+        "brand-gradient": "linear-gradient(135deg, #13423D 0%, #091816 100%)",
       },
     },
   },
   plugins: [],
 };
-

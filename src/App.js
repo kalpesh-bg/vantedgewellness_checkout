@@ -9,9 +9,9 @@ const App = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Checkout2 />} />
-          <Route path="*" element={<ErrorPage />} />
-          <Route path="/ErrorPage" element={<ErrorPage />} />
           <Route path="/thankyou-page" element={<NewThankyouPage />} />
+          <Route path="/ErrorPage" element={<ErrorPage />} />
+          <Route path="*" element={<ErrorPage />} />
         </Routes>
       </BrowserRouter>
     </>

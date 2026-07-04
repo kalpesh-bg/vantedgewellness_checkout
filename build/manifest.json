@@ -1,0 +1,9 @@
+{
+  "short_name": "VantedgeWellness",
+  "name": "VantedgeWellness",
+  "icons": [],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#091816",
+  "background_color": "#ffffff"
+}

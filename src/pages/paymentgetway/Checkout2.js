@@ -18,7 +18,6 @@ import {
   createOrder_test,
   createOrder_test_new,
   get_checkout_link_data,
-  get_product_details,
   get_url_data,
   member_view,
   get_all_product_details_2,
@@ -226,29 +225,32 @@ const Checkout2 = () => {
     }
   };
 
-  const FetchProduct = async (id) => {
+  const FetchProduct = async (identifiers, lookupBy = "id") => {
     setIsLoading(true);
-    console.log("FetchProduct called with id:", id);
+    console.log("FetchProduct called with:", identifiers, "lookupBy:", lookupBy);
 
-    // Split product IDs if comma-separated
-    const productIds = id.includes(",") ? id.split(",") : [id];
-    console.log("Product IDs after splitting:", productIds);
+    const items = identifiers.includes(",")
+      ? identifiers.split(",")
+      : [identifiers];
+    console.log("Product identifiers after splitting:", items);
+
+    const endpoint = get_product_details_v3;
 
     try {
-      // Fetch details for each product
-      const productPromises = productIds.map(async (productId) => {
-        console.log("Fetching product details for ID:", productId);
-        const params = {
-          product_id: productId.trim(),
-          // product_sku: productId.trim(),
-        };
+      const productPromises = items.map(async (item) => {
+        const trimmed = item.trim();
+        console.log(`Fetching product details for ${lookupBy}:`, trimmed);
+        const params =
+          lookupBy === "sku"
+            ? { product_sku: trimmed }
+            : { product_id: trimmed };
 
-        const response = await axios.post(get_product_details, params);
-        console.log("Product API response for", productId, ":", response.data);
+        const response = await axios.post(endpoint, params);
+        console.log("Product API response for", trimmed, ":", response.data);
         if (response.data.status == 1) {
           return response.data.product_data;
         } else {
-          console.error(`Failed to fetch product ${productId}`);
+          console.error(`Failed to fetch product ${trimmed}`);
           return null;
         }
       });
@@ -349,6 +351,7 @@ const Checkout2 = () => {
     setCampaignID(campionid);
 
     const urlParams = new URLSearchParams(window.location.search);
+    const skuValue = urlParams.get("sku");
     const idValue = urlParams.get("id");
     const emailValue = urlParams.get("email");
 
@@ -360,29 +363,32 @@ const Checkout2 = () => {
       console.log("URL hash fragment:", hash);
     }
 
-    // Set the extracted ID and email in the state
-    if (idValue) {
+    // Set the extracted SKU/ID and email in the state
+    if (skuValue) {
+      setId(skuValue);
+    } else if (idValue) {
       setId(idValue);
     }
     if (emailValue) {
       setEmail(emailValue);
     }
 
+    console.log("skuValue", skuValue);
     console.log("idValue", idValue);
     console.log("emailValue", emailValue);
-    console.log(
-      "URL format check - idValue type:",
-      typeof idValue,
-      "emailValue type:",
-      typeof emailValue
-    );
+
+    const productLookupValue = skuValue || idValue;
 
     // Fetch checkout link data and prefill form fields
-    if (emailValue && idValue) {
-      console.log("Both email and id present - calling get_checkout_link_data");
-      // If both id and email are present, send both
+    if (emailValue && productLookupValue) {
+      console.log(
+        "Both email and product identifier present - calling get_checkout_link_data"
+      );
+      const checkoutLinkPayload = skuValue
+        ? { sku: skuValue, email: emailValue }
+        : { id: idValue, email: emailValue };
       axios
-        .post(get_checkout_link_data, { id: idValue, email: emailValue })
+        .post(get_checkout_link_data, checkoutLinkPayload)
         .then((res) => {
           if (
             res.data.status === 1 &&
@@ -632,17 +638,21 @@ const Checkout2 = () => {
         .catch((err) => {
           console.error("Failed to fetch checkout link data", err);
         });
-    } else if (idValue) {
-      // If only id is present, call FetchProduct directly with the id
-      console.log("Only ID present, calling FetchProduct with:", idValue);
-      FetchProduct(idValue);
-    }
+    } else {
+      const productSkus = urlParams.get("product_skus");
+      const productIds = urlParams.get("product_ids");
 
-    // Handle multiple product IDs if passed as comma-separated values
-    const productIds = urlParams.get("product_ids");
-    if (productIds) {
-      // If product_ids parameter exists, use it instead of single id
-      setId(productIds);
+      if (productSkus) {
+        setId(productSkus);
+        FetchProduct(productSkus, "sku");
+      } else if (productIds) {
+        setId(productIds);
+        FetchProduct(productIds, "id");
+      } else if (skuValue) {
+        FetchProduct(skuValue, "sku");
+      } else if (idValue) {
+        FetchProduct(idValue, "id");
+      }
     }
 
     // set c data with api
@@ -667,7 +677,7 @@ const Checkout2 = () => {
     // const script1 = document.createElement("script");
     // script1.type = "text/javascript";
     // script1.id = "pap_x2s6df8d";
-    // script1.src = "https://nextvial.postaffiliatepro.com/scripts/5ogv666ehj";
+    // script1.src = "https://vantedgewellness.postaffiliatepro.com/scripts/5ogv666ehj";
     // document.head.appendChild(script1);
 
     // script1.onload = () => {
@@ -1598,10 +1608,10 @@ const Checkout2 = () => {
   // memberportel redire url
   const currentDomain = window.location.hostname;
 
-  let memberPortalUrl = "https://member.nextvial.com/"; // Default URL
+  let memberPortalUrl = "https://member.vantedgewellness.com/"; // Default URL
 
-  if (currentDomain === "checkout.nextvial.com") {
-    memberPortalUrl = "https://member.nextvial.com/";
+  if (currentDomain === "checkout.vantedgewellness.com") {
+    memberPortalUrl = "https://member.vantedgewellness.com/";
   } else if (currentDomain === "checkoutdev-nextvial.wlmd.dev") {
     memberPortalUrl = "https://mpdev-nextvial.wlmd.dev/";
   }
@@ -1940,12 +1950,12 @@ const Checkout2 = () => {
                       Text me when my medication ships
                     </strong>{" "}
                     and for exclusive health and weight loss content. I agree to
-                    receive marketing text messages from nextvial at the number
+                    receive marketing text messages from VantedgeWellness at the number
                     provided above. Consent is not a condition of purchase.
                     Message frequency varies. Message & data rates may apply.
                     Reply STOP to unsubscribe, HELP for help. View our{" "}
                     <a
-                      href="https://nextvial.com/pages/privacy-policy"
+                      href="https://vantedgewellness.com/pages/privacy-policy"
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{ color: "var(--clr-main)", textDecoration: "underline" }}
@@ -1954,7 +1964,7 @@ const Checkout2 = () => {
                     </a>{" "}
                     and{" "}
                     <a
-                      href="https://nextvial.com/pages/terms-of-use"
+                      href="https://vantedgewellness.com/pages/terms-of-use"
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{ color: "var(--clr-main)", textDecoration: "underline" }}
@@ -1987,7 +1997,7 @@ const Checkout2 = () => {
                       }}
                     />
                     <label htmlFor="smsTransactional" className="checkbox-label" style={{ fontSize: "14px", lineHeight: "1.5", fontWeight: "300" }}>
-                      I consent to receive non-marketing text messages from nextvial regarding order updates, shipping notifications, and doctor communication. Message frequency varies. Message & data rates may apply. Reply HELP for assistance, reply STOP to opt out.
+                      I consent to receive non-marketing text messages from VantedgeWellness regarding order updates, shipping notifications, and doctor communication. Message frequency varies. Message & data rates may apply. Reply HELP for assistance, reply STOP to opt out.
                     </label>
                   </div>
 
@@ -2011,7 +2021,7 @@ const Checkout2 = () => {
                       }}
                     />
                     <label htmlFor="smsMarketing" className="checkbox-label" style={{ fontSize: "14px", lineHeight: "1.5", fontWeight: "300" }}>
-                      I consent to receive marketing text messages from nextvial regarding promotions and special offers. Message frequency varies. Message & data rates may apply. Reply HELP for assistance, reply STOP to opt out.
+                      I consent to receive marketing text messages from VantedgeWellness regarding promotions and special offers. Message frequency varies. Message & data rates may apply. Reply HELP for assistance, reply STOP to opt out.
                     </label>
                   </div>
 
@@ -2184,7 +2194,7 @@ const Checkout2 = () => {
                 </button>
                 <p style={{ textAlign: "center", marginTop: "12px", fontSize: "14px" }}>
                   <a
-                    href="https://www.nextvial.com/privacy/"
+                    href="https://www.vantedgewellness.com/privacy/"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "var(--clr-main)", textDecoration: "underline" }}
@@ -2193,12 +2203,21 @@ const Checkout2 = () => {
                   </a>
                   {" | "}
                   <a
-                    href="https://www.nextvial.com/terms/"
+                    href="https://www.vantedgewellness.com/terms/"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "var(--clr-main)", textDecoration: "underline" }}
                   >
                     Terms & Conditions
+                  </a>
+                  {" | "}
+                  <a
+                    href="https://www.vantedgewellness.com/sms-terms-and-conditions/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: "var(--clr-main)", textDecoration: "underline" }}
+                  >
+                    SMS Terms and Conditions
                   </a>
                 </p>
               </div>
@@ -3258,7 +3277,7 @@ const Checkout2 = () => {
                             const monthlyStr = monthlyCost != null ? `$${Number(monthlyCost).toFixed(2)}` : "";
                             return (
                               <>
-                                By clicking the "Checkout Now" button above, your card will be billed {totalStr} today to reserve your {months}-month supply of your medication ({monthlyStr}/month). After you complete the order by clicking the secure "Checkout Now" button above, your information will be securely saved. You will then be asked to complete a short medical history intake and verify your identity. An nextvial medical professional will review your information, and, if appropriate, prescribe your medication. If you are not eligible for your medication for ANY reason, you will receive a full refund of your purchase price. You have selected the {months}-month package, which includes a {months}-month supply. Your package includes your medication and detailed instructions on how to properly administer the medication. Your total cost is {totalStr} ({monthlyStr}/month). It includes your medication, unlimited doctor support, and prescription covered. If at any time you decide not to continue, simply contact us <a href="mailto:rxsupport@nextvial.com"> rxsupport@nextvial.com</a>. You will not be billed further. While you are a member, you will have access to chat with your doctor or customer support for any needed assistance.
+                                By clicking the "Checkout Now" button above, your card will be billed {totalStr} today to reserve your {months}-month supply of your medication ({monthlyStr}/month). After you complete the order by clicking the secure "Checkout Now" button above, your information will be securely saved. You will then be asked to complete a short medical history intake and verify your identity. An VantedgeWellness medical professional will review your information, and, if appropriate, prescribe your medication. If you are not eligible for your medication for ANY reason, you will receive a full refund of your purchase price. You have selected the {months}-month package, which includes a {months}-month supply. Your package includes your medication and detailed instructions on how to properly administer the medication. Your total cost is {totalStr} ({monthlyStr}/month). It includes your medication, unlimited doctor support, and prescription covered. If at any time you decide not to continue, simply contact us <a href="mailto:rxsupport@vantedgewellness.com"> rxsupport@vantedgewellness.com</a>. You will not be billed further. While you are a member, you will have access to chat with your doctor or customer support for any needed assistance.
                               </>
                             );
                           }
@@ -3281,7 +3300,7 @@ const Checkout2 = () => {
 
                           return (
                             <>
-                              By clicking the "Checkout Now" button above, your card will be billed the discounted price of {discountedPrice} today to reserve your 1 month supply of your medication. After you complete the order by clicking the secure "Checkout Now" button above, your information will be securely saved. You will then be asked to complete a short medical history intake and verify your identity. An nextvial medical professional will review your information, and, if appropriate, prescribe your medication. If you are not eligible for your medication for ANY reason, you will receive a full refund of your purchase price. You have selected the monthly package, which includes a 1 month starter kit. The starter kit includes your medication and detailed instructions on how to properly administer the medication. Each month, you will need to update your prescribing doctor on your progress and they will have the ability to adjust your dosage as needed. Your new billing will continue at {recurringPriceDisplay} per month after the first 28 days. It will include your medication, unlimited doctor support, and prescription covered. If at any time you decide not to continue, simply contact us rxsupport@nextvial.com. You will not be billed further. While you are a member, you will have access to chat with your doctor or customer support for any needed assistance.
+                              By clicking the "Checkout Now" button above, your card will be billed the discounted price of {discountedPrice} today to reserve your 1 month supply of your medication. After you complete the order by clicking the secure "Checkout Now" button above, your information will be securely saved. You will then be asked to complete a short medical history intake and verify your identity. An VantedgeWellness medical professional will review your information, and, if appropriate, prescribe your medication. If you are not eligible for your medication for ANY reason, you will receive a full refund of your purchase price. You have selected the monthly package, which includes a 1 month starter kit. The starter kit includes your medication and detailed instructions on how to properly administer the medication. Each month, you will need to update your prescribing doctor on your progress and they will have the ability to adjust your dosage as needed. Your new billing will continue at {recurringPriceDisplay} per month after the first 28 days. It will include your medication, unlimited doctor support, and prescription covered. If at any time you decide not to continue, simply contact us rxsupport@vantedgewellness.com. You will not be billed further. While you are a member, you will have access to chat with your doctor or customer support for any needed assistance.
                             </>
                           );
                         })()}

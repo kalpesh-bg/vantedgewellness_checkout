@@ -41,12 +41,12 @@ function NewThankyouPage() {
   const coupon = location.state?.coupon || "";
   const discountAmount = location.state?.discountAmount || 0;
 
-  let memberPortalUrl = "https://member.nextvial.com/"; // Default URL
+  let memberPortalUrl = "https://member.vantedgewellness.com/"; // Default URL
 
-  if (currentDomain === "checkout.nextvial.co") {
-    memberPortalUrl = "https://member.nextvial.com/";
+  if (currentDomain === "checkout.vantedgewellness.co") {
+    memberPortalUrl = "https://member.vantedgewellness.com/";
   } else if (currentDomain === "checkoutlive-nextvial.wlmd.live") {
-    memberPortalUrl = "https://panel.whitelabelmd.com/nextvial/login";
+    memberPortalUrl = "https://panel.whitelabelmd.com/vantedgewellness/login";
   }
 
   useEffect(() => {
@@ -184,7 +184,7 @@ function NewThankyouPage() {
         <div className="relative z-10 p-4 sm:p-6 lg:p-8 border-b border-gray-100">
           {/* Logo */}
           <div className="flex justify-center mb-6 sm:mb-6">
-            <a href="https://nextvial.com/" className="group">
+            <a href="https://www.vantedgewellness.com/" className="group">
               <Logo className="h-10 mb-2 sm:h-12 lg:h-14 transform transition-all duration-500 group-hover:scale-105 group-hover:shadow-lg" showText={false} />
             </a>
           </div>
@@ -272,7 +272,7 @@ function NewThankyouPage() {
               
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
                 <button
-                  className="group flex items-center justify-center gap-2 sm:gap-3 px-8 sm:px-10 py-4 sm:py-5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl sm:rounded-2xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl text-base sm:text-lg font-semibold shadow-lg"
+                  className="group flex items-center justify-center gap-2 sm:gap-3 px-8 sm:px-10 py-4 sm:py-5 bg-[var(--clr-main)] text-white rounded-xl sm:rounded-2xl hover:bg-[var(--clr-black)] transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl text-base sm:text-lg font-semibold shadow-lg"
                   onClick={() => (window.location.href = memberPortalUrl)}
                 >
                   <LogIn className="w-5 h-5 sm:w-6 sm:h-6 group-hover:animate-bounce" />
@@ -287,7 +287,7 @@ function NewThankyouPage() {
                 </div>
                 
                 <a
-                  href="mailto:contact@nextvial.com"
+                  href="mailto:contact@vantedgewellness.com"
                   className="group flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white border-2 border-gray-300 text-gray-700 rounded-xl hover:border-blue-400 hover:text-blue-600 transition-all duration-300 text-sm sm:text-base font-medium"
                 >
                   <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -425,7 +425,7 @@ function NewThankyouPage() {
           {/* Features Section */}
           <div className="mb-6 sm:mb-8">
             <h3 className="text-lg sm:text-xl font-semibold text-gray-800 text-center mb-4 sm:mb-6">
-              Why Choose nextvial?
+              Why Choose VantedgeWellness?
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
               <div
@@ -522,7 +522,7 @@ function NewThankyouPage() {
               </h3>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
                 <button
-                  className="group flex items-center justify-center gap-2 sm:gap-3 px-8 sm:px-10 py-4 sm:py-5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl sm:rounded-2xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl text-base sm:text-lg font-semibold shadow-lg w-full sm:w-auto"
+                  className="group flex items-center justify-center gap-2 sm:gap-3 px-8 sm:px-10 py-4 sm:py-5 bg-[var(--clr-main)] text-white rounded-xl sm:rounded-2xl hover:bg-[var(--clr-black)] transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl text-base sm:text-lg font-semibold shadow-lg w-full sm:w-auto"
                   onClick={() => (window.location.href = memberPortalUrl)}
                 >
                   <LogIn className="w-5 h-5 sm:w-6 sm:h-6 group-hover:animate-bounce" />
@@ -531,7 +531,7 @@ function NewThankyouPage() {
                 </button>
                 
                 <a
-                  href="mailto:contact@nextvial.com"
+                  href="mailto:contact@vantedgewellness.com"
                   className="group flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white border-2 border-gray-300 text-gray-700 rounded-xl hover:border-blue-400 hover:text-blue-600 transition-all duration-300 text-sm sm:text-base font-medium w-full sm:w-auto"
                 >
                   <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -563,12 +563,12 @@ function NewThankyouPage() {
               concerns.
             </p>
             <a
-              href="mailto:support@nextvial.com"
+              href="mailto:support@vantedgewellness.com"
               className="inline-flex items-center gap-2 font-semibold transition-all duration-200 text-sm sm:text-base hover:opacity-80"
-              style={{ color: "#0072CE" }}
+              style={{ color: "var(--clr-main)" }}
             >
               <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
-              support@nextvial.com
+              support@vantedgewellness.com
             </a>
           </div>
         </div>

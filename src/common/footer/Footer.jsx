@@ -62,7 +62,7 @@ const Footer = () => {
           </div>
         </div> */}
         <div className="footer-bottom">
-          <p>© nextvial 2024 All Rights Reserved</p>
+          <p>© VantedgeWellness 2024 All Rights Reserved</p>
         </div>
       </footer>
     </div>

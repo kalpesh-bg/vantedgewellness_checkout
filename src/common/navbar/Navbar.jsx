@@ -36,7 +36,7 @@ const Navbar = () => {
       </div>
       <div className="navbar-signin">
         <a
-          href="https://member.nextvial.com/"
+          href="https://member.vantedgewellness.com/"
           target="_blank"
           className="product-button"
         >

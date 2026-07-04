@@ -1,5 +1,5 @@
 // ---------------- logos ------------------
-import logo from "../assets/logos/black_logo.png";
+import logo from "../assets/logos/vant.webp";
 import Forbes_logo from "../assets/logos/Forbes_logo.png";
 import NBC_logo from "../assets/logos/NBC_logo.png";
 import fox_logo from "../assets/logos/fox_logo.png";

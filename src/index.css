@@ -15,8 +15,7 @@
 @font-face {
   font-family: "Gibson";
   font-weight: 400;
-  src: url(./utils/fonts/gibson/fonnts.com-Gibson_Regular.otf)
-    format("opentype");
+  src: url(./utils/fonts/gibson/fonnts.com-Gibson_Regular.otf) format("opentype");
 }
 @font-face {
   font-family: "Gibson";
@@ -26,8 +25,7 @@
 @font-face {
   font-family: "Gibson";
   font-weight: 600;
-  src: url(./utils/fonts/gibson/fonnts.com-Gibson_SemiBold.otf)
-    format("opentype");
+  src: url(./utils/fonts/gibson/fonnts.com-Gibson_SemiBold.otf) format("opentype");
 }
 @font-face {
   font-family: "Gibson";
@@ -44,16 +42,16 @@
 
 :root {
   --font-base: "Gibson";
-  --clr-yellow: #38B44A; /* Accent Green */
-  --clr-main: #0072CE; /* Brand Blue */
+  --clr-accent: #091816; /* Primary brand */
+  --clr-main: #091816; /* Primary brand */
   --clr-white: #fff; /* True white */
   --clr-gray: #333;
   --clr-red-dark: hsl(360, 67%, 44%);
   --clr-red-light: hsl(360, 71%, 66%);
   --clr-green-dark: hsl(125, 67%, 44%);
   --clr-green-light: hsl(125, 71%, 66%);
-  --clr-black: #003B5C; /* Brand Navy */
-  --clr-black-blue: #003B5C;
+  --clr-black: #051010; /* Brand Navy */
+  --clr-black-blue: #051010;
   --clr-bg: #fff; /* White background */
   --clr-text: #111; /* Black font */
   --clr-text-secondary: #333;
@@ -67,7 +65,9 @@
   --dark-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --max-width: 1040px;
   --fixed-width: 620px;
-  --brand-gradient: linear-gradient(135deg, #0072CE 0%, #38B44A 100%);
+  --brand-gradient: linear-gradient(135deg, #13423D 0%, #091816 100%);
+  --sidebar-width-expanded: 20rem; /* w-80 */
+  --sidebar-width-collapsed: 5rem; /* w-20 */
 }
 
 input:-webkit-autofill,
@@ -397,6 +397,17 @@ button {
   transform: translateY(-1px);
 }
 
+button[class*="bg-gradient-to"],
+a[class*="bg-gradient-to"],
+button[class*="bg-gradient"],
+a[class*="bg-gradient"],
+button, input[type="button"], input[type="submit"], input[type="reset"] {
+  background-image: none !important;
+  background-color: var(--clr-main) !important;
+  background: var(--clr-main) !important;
+  color: #fff !important;
+}
+
 .mb-2 {
   margin-bottom: 0.5rem;
 }
@@ -412,17 +423,17 @@ button {
 
 /* NProgress styles */
 #nprogress .bar {
-  background: var(--brand-gradient) !important;
+  background: var(--clr-main) !important;
   height: 3px !important;
 }
 
 #nprogress .peg {
-  box-shadow: 0 0 10px #38B44A, 0 0 5px #38B44A !important;
+  box-shadow: 0 0 10px rgba(29,181,173,0.5), 0 0 5px rgba(29,181,173,0.5) !important;
 }
 
 #nprogress .spinner-icon {
-  border-top-color: #0072CE !important;
-  border-left-color: #0072CE !important;
+  border-top-color: var(--clr-main) !important;
+  border-left-color: var(--clr-main) !important;
 }
 
 /* Brand Utility Classes */
@@ -431,20 +442,20 @@ button {
 }
 
 .text-brand-primary {
-  color: #0072CE;
+  color: var(--clr-main);
 }
 
 .bg-primary-50 {
-  background-color: #E5F1FF;
+  background-color: #E8EEED;
 }
 
 .text-primary-600 {
-  color: #005BAB;
+  color: #13423D;
 }
 
 .active-sidebar-link {
-  background-color: #E5F1FF;
-  color: #005BAB;
+  background-color: #E8EEED;
+  color: var(--clr-main);
   position: relative;
 }
 
